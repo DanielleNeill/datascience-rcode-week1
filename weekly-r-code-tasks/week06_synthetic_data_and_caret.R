@@ -83,4 +83,12 @@ table(model$pred$Resample)
 #install.packages("smotefamily")
 library(smotefamily)
 
+# Generate an imbalanced dataset (1000 samples, 70% majority class)
+dataSet = sample_generator(1000, ratio = 0.70)
+table(dataSet$result)
 
+# Apply SMOTE to produce a new dataset with improved class balance 
+# - Synthesises new minority-class points based on nearest neighbours
+generateData = SMOTE(dataSet[,c(1,2)], dataSet[,c(3)], K=5)
+newDataSet <- generateData$data
+table(newDataSet$class)
